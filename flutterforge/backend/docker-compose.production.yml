@@ -1,0 +1,41 @@
+
+services:
+
+  flutterforge-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    ports:
+      - "4000:4000"
+
+    volumes:
+      - flutterforge-projects:/app/projects
+      - flutterforge-exports:/app/exports
+      - flutterforge-storage:/app/storage
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4000/health').then(r => { if (!r.ok) process.exit(1) })"
+        ]
+
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+    stop_grace_period: 20s
+
+volumes:
+  flutterforge-projects:
+  flutterforge-exports:
+  flutterforge-storage:

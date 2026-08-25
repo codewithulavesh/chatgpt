@@ -1,0 +1,13 @@
+node_modules/
+.npm-cache/
+.agent-cache/
+__pycache__/
+*.pyc
+.DS_Store
+build/
+dist/
+.dart_tool/
+.flutter-plugins*
+.gradle/
+*.iml
+.idea/
